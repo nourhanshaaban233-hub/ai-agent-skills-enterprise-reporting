@@ -18,16 +18,9 @@ Load `dataverse-migration-rules` first. The script is `PDL\scripts\img_upload.py
    - Convert to JPG with Windows imaging (`System.Windows.Media.Imaging`, PresentationCore), because Pillow isn't installed and Dataverse may refuse WebP. Save to `PDL\site_images\<Name>.jpg`.
 2. **Dry run:** set `IMG_TEAMS="Team A=File.jpg;Team B=Other.jpg"` and run `python -u img_upload.py`. It lists every Keep/Add site of those teams and the plan each row links to.
    - It stops on sites that already have a row. Show those to the user; with `IMG_OVERWRITE=1` their image is replaced.
-   - The team name in Live may differ, e.g. "HR" (was "HR - Central"). Finance's main site slug is `finance35`.
+   - The team name in Live may differ, e.g. "HR" (was "HR - Central"). A team's main site slug may not match its name (e.g. `finance01`).
 3. **Ask, then run with `--apply`.** The image is sent as base64 in `shpoint_siteimage` (create or PATCH). Log: `PDL\site_images\apply_log.csv`.
 4. **Verify:** `python -u img_verify.py` downloads every image (`$value?size=full`) and prints its byte size, which must equal the file. Then rebuild the change log.
 
-## State (29 Oct 2026)
-There are 17 rows in Live:
-
-| Banner | Rows |
-|---|---|
-| Finance (finance35 + 8 private/shared sites; 13 Archive-only Finance sites left out by the user) | 9 |
-| HR (strategichr, group leadership committee, HR Section - HR, hrventure, HR Section - HR Business Unit A) | 5 |
-| Clinical Governance (existing "CG" / "CGG" rows overwritten) | 2 |
-| Transformation | 1 |
+## Typical result
+One row per Keep/Add site of each team: the team's main site plus each private or shared channel site. Archive-only sites are left out unless the user asks.

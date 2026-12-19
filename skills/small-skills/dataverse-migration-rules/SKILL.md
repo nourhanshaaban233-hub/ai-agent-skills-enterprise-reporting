@@ -12,11 +12,11 @@ description: Load FIRST before reading or writing DT New or Live Dataverse (repo
 | Live (production) | https://yourorg.crm.dynamics.com |
 | SharePoint Admin (old source) | yourorg |
 
-- Python: `C:\Users\nourhan-shabaan\AppData\Local\Programs\Python\Python314\python.exe -u <script>` (`python` is not on PATH).
-- Sign-in: `C:\Users\nourhan-shabaan\Desktop\data\sharepoint Plan\tracker_auth.py`. Scripts monkeypatch `A._credential` with `InteractiveBrowserCredential(login_hint="user@contoso.com")` and stop unless WhoAmI's e-mail equals it.
+- Python: `<path-to>\python.exe -u <script>` (`python` is not on PATH).
+- Sign-in: `<workspace>\auth\tracker_auth.py`. Scripts monkeypatch `A._credential` with `InteractiveBrowserCredential(login_hint="user@contoso.com")` and stop unless WhoAmI's e-mail equals it.
 - Get ONE token per script and reuse it, so the user isn't asked to sign in on every request. Never run two sign-in scripts at once (MSAL "state mismatch").
 - When the sign-in times out (600 s), tell the user and re-run. Use the newest browser sign-in tab and close the old ones.
-- All scripts are in `C:\Users\nourhan-shabaan\Desktop\data\PDL\scripts\`. Each one opens with a comment saying what it does and whether it writes.
+- All scripts are in `<workspace>\PDL\scripts\`. Each one opens with a comment saying what it does and whether it writes.
 
 ## The user's standing rules (never break these)
 1. **Ask before every write.** Run a read-only dry run first, show the counts and lists (CSV / Excel in PDL), and wait for an explicit yes. This applies to every write, especially in Live. A yes covers only what it was given for.

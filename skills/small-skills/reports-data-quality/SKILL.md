@@ -52,4 +52,4 @@ Load `dataverse-migration-rules` first. It only reads, so nothing in Live change
 - no file name prefix
 - no default file status
 
-**State (29 Oct 16:23):** 300 reports in Live, 232 with a blocker (no frequency 166, no channel 55, monthly without a due day 49). Ask the user which columns the cycle engine really uses for due dates.
+**After each run:** report the totals (reports in Live, how many have a blocker, and the top three blocker types), and ask the user which columns the cycle engine really uses for due dates.

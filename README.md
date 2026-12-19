@@ -24,6 +24,9 @@ Production **Claude skills** I designed and run in an enterprise Microsoft 365 /
 | [`reports-data-quality`](skills/small-skills/reports-data-quality) | Re-runs the data-quality checks that block the reporting cycle and refreshes the dashboard | Blank or missing data found before month end |
 | [`site-hero-images`](skills/small-skills/site-hero-images) | Sets the banner image per department SharePoint homepage through Dataverse | Content managed as data, not page edits |
 
+📖 **Every skill has its own README** with diagrams and design notes:
+[Executive Report Consolidation](skills/executive-report-consolidation-decision-intelligence/README.md) · [Azure DevOps EA Tasks](skills/azure-devops-ea-tasks/README.md) · [Migration skills overview](skills/small-skills/README.md) → [rules](skills/small-skills/dataverse-migration-rules/README.md) · [team patch](skills/small-skills/live-team-patch/README.md) · [structure upload](skills/small-skills/report-structure-upload/README.md) · [data quality](skills/small-skills/reports-data-quality/README.md) · [hero images](skills/small-skills/site-hero-images/README.md)
+
 ---
 
 ## 1 · Executive Report Consolidation & Decision Intelligence

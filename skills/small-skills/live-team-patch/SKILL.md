@@ -24,9 +24,7 @@ Load `dataverse-migration-rules` first. Scripts are in `PDL\scripts`.
 7. **Log it:** add the new logs to `make_changelog.py`, using the tuple lists in sections 10b, 10c, 10d and 11, then run it.
 8. **Remember it:** add a line about the patch to memory `dtnew-migration.md` and to `SESSION_HANDOFF.md`.
 
-## Done so far (29 Oct 2026)
-- Patch 1: HR + CG.
-- Finance: Finance team + department, including 1 test submission.
-- Transformation: then completed with the Digital Transformation and Business Transformation Dept. archive plans.
-- HR patch 2: full mirror. 515 old Live HR reports were deleted.
-- Operation (CG) reports are NOT in Live yet. Add the Uploaded Name column to Live first (schema change; ask).
+## Example run order
+- Patch 1: two small departments, to prove the scripts.
+- Then one department at a time, each with its own dry run, approval, copy, plan sync and log.
+- A department whose reports need a schema change in Live (a new column) waits until that change is approved.

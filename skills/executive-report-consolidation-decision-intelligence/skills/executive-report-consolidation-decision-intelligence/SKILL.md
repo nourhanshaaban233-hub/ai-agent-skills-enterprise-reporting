@@ -295,7 +295,7 @@ In **strict mode** do steps 1, 2, 6 and 7 (figures only) and keep only file-stat
 9. **Insight format.** Each significant finding (a gap of at least 5% of the total gap, a zero line, or an explicit escalation; at most about 8 rows) is written as **Observation → Variance → Root cause → Financial impact → Implication** — one row of the section 4 insight table. The executive conclusion and key messages are built from these rows.
 
 ## Step 4: Write the report (follow the manual executive-report format)
-Read `references/report-template.md`, then start from `references/report-template.html`. The template copies the reports the teams write by hand (Group Strategy Report, SMO executive conclusions, BT consolidated, AHJ Finance executive, Business Unit A Report, Pharmacy conclusion).
+Read `references/report-template.md`, then start from `references/report-template.html`. The template copies the reports the teams write by hand (Group Strategy Report, SMO executive conclusions, BT consolidated, entity Finance executive, Business Unit A Report, Pharmacy conclusion).
 
 Write `output/<…>/<Parent name> - <Mon YYYY>[ W<n>].html` with these sections, in this order:
 0. **Cover block**: title, subtitle, reporting period (add "in progress, data to <date>" for the current month), scope (regions with data), prepared by, issue date, version and data cut-off, coverage X of N.

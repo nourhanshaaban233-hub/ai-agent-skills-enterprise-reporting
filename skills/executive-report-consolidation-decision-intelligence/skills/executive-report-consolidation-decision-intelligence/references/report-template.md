@@ -191,7 +191,7 @@ Rules:
 | **Finance executive** | Revenue & volume achievement table first (Baseline / Actual / Target / Deficit / Ach % / Growth), then specialty and function achievement, then diagnostics per function. |
 | **Digital / marketing** | KPI tiles (volume, revenue, CPP, conversion vs target) → what happened → top 5 priorities → per-unit achievement table → channel and specialty diagnosis. |
 | **Pharmacy / channel-based** | Per channel: Historical / Baseline / Target / Actual for volume and revenue, then growth and Ach %. Then by BU. |
-| **Business Unit A** | Per unit (Africa, Asia, AHA, AHC, …): financial overview (target, achievement, historical, Ach %), then strategy status, root cause, corrective action, escalation. |
+| **Business Unit A** | Per unit (Unit 1, Unit 2, Unit 3, …): financial overview (target, achievement, historical, Ach %), then strategy status, root cause, corrective action, escalation. |
 | **Process / BT** | Put an "Insight" line before every table: portfolio at a glance → where the 80% comes from → cross-cluster dependencies → decisions. |
 
 ## Writing style

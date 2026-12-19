@@ -24,7 +24,7 @@ Load `dataverse-migration-rules` first. Scripts are in `PDL\scripts`. The latest
 
 ## Steps
 1. **Profile both files:** columns, counts, pre-header rows. Header rows can be on row 4; find the row that starts with "Team".
-2. **Compare with DT New:** check that the channels exist (team names differ, e.g. "Egypt Operation" is "EGY Operation", "&" is "and"). Count how many structure folder levels exist.
+2. **Compare with DT New:** check that the channels exist (team names differ, e.g. "Region A Operation" is "RGA Operation", "&" is "and"). Count how many structure folder levels exist.
 3. **Explain the mapping** and ask the open decisions with AskUserQuestion: environment, metadata source, old reports, missing folders.
 4. **Build the draft Excel** (`hr_new_structure\HR upload draft v2 - DT New.xlsx` is the model). Tabs: How mapping works / Upload sheet / Not uploaded / Folders needed (not created) / Old reports to delete. **Wait for the user to review it.**
 5. **Dry run, then `--apply`** on approval: delete the old reports, then create the new ones. Log to `apply_log*.csv`, add the log to `make_changelog.py`, and verify.
