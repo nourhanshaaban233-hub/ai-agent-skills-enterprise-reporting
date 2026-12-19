@@ -1,0 +1,241 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>{{PARENT}} - {{PERIOD_SHORT}}</title>
+<!-- Skeleton for the executive report. Copy, replace {{…}}, delete blocks the data does not support. See report-template.md. -->
+<style>
+body{font-family:Arial,sans-serif;font-size:10.5pt;color:#1a1a1a;max-width:980px;margin:24px auto;padding:0 16px;line-height:1.4}
+.cover{border-bottom:3px solid #0b3d6b;padding-bottom:10px;margin-bottom:16px}
+.org{font-size:9pt;letter-spacing:2px;color:#0b3d6b;font-weight:bold}
+h1{font-size:21pt;color:#0b3d6b;margin:4px 0 2px}
+.sub{font-size:12pt;color:#1f5a8a;margin:0 0 10px}
+table.meta td{border:none;padding:1px 10px 1px 0;font-size:9.5pt}
+table.meta td:first-child{color:#555;width:150px}
+h2{font-size:14pt;color:#0b3d6b;border-bottom:2px solid #0b3d6b;padding-bottom:3px;margin-top:26px}
+h3{font-size:12pt;color:#1f5a8a;margin:18px 0 6px}
+h4{font-size:10.5pt;color:#333;margin:12px 0 4px}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:9.5pt}
+th,td{border:1px solid #b9c6d3;padding:4px 6px;text-align:left;vertical-align:top}
+th{background:#e4edf6}
+td.n,th.n{text-align:right}
+table.basis{width:auto;min-width:60%}table.basis td:first-child{background:#f3f6f9;font-weight:bold;width:150px}
+.km li{margin:4px 0}.km b{color:#0b3d6b}
+.insight{background:#eef5ec;border-left:4px solid #3a8a3a;padding:6px 10px;margin:8px 0}
+.note{background:#fff6e0;border-left:4px solid #e0a000;padding:6px 10px;margin:8px 0}
+.ok{color:#1b6e2d;font-weight:bold}.late{color:#a35b00;font-weight:bold}.miss{color:#a11;font-weight:bold}
+.src{font-size:9pt;color:#555}
+/* ---- Chart kit (see report-template.md, "Charts and diagrams"). Bars are tables so they survive the Word build. ---- */
+.chart{margin:10px 0 14px}
+.chart .ct{font-weight:bold;color:#0b3d6b;font-size:10pt;margin-bottom:4px}
+table.bar{border-collapse:collapse;width:100%;margin:0}
+table.bar td{border:none;padding:2px 4px;font-size:9pt;vertical-align:middle}
+table.bar td.lbl{width:24%}
+table.bar td.val{width:14%;text-align:right;white-space:nowrap}
+table.track{border-collapse:collapse;width:100%;margin:0}
+table.track td{border:none;padding:0;height:14px;font-size:7pt;line-height:14px}
+.g{background:#2e8b57}.a{background:#e0a000}.r{background:#c0392b}.b{background:#2f6fb3}.t{background:#e8eef5}
+.cv1{background:#2f6fb3}.cv2{background:#7fa7d6}.cv3{background:#c9d8ea}
+table.tiles{border-collapse:separate;border-spacing:6px;width:100%}
+table.tiles td{border:1px solid #b9c6d3;background:#f3f6f9;text-align:center;padding:8px 4px;width:25%}
+table.tiles .big{font-size:16pt;font-weight:bold;color:#0b3d6b}
+table.tiles .lab{font-size:8.5pt;color:#555}
+/* AI transparency tags: untagged content = taken from the child reports */
+.ai-c,.ai-a,.ai-r{font-size:7pt;font-weight:bold;font-style:normal;padding:0 3px;white-space:nowrap;letter-spacing:.2px}
+.ai-c{background:#e4edf6;color:#24538a;border:1px solid #9fb3c8}
+.ai-a{background:#efe6f7;color:#5b2d82;border:1px solid #bfa3d6}
+.ai-r{background:#fff1d6;color:#8a5a10;border:1px solid #e3b56b}
+.legend{font-size:8pt;color:#555;margin:4px 0 10px}
+.diff{color:#a5352b;font-weight:bold}
+/* Validation: totals, reconciliation lines, about line, diagnostic legend */
+p.about{font-size:9.5pt;color:#333;margin:4px 0 6px}
+tr.total td{font-weight:bold;background:#f3f6f9}
+tr.subtotal td{font-weight:bold}
+tr.recon td{font-style:italic;color:#a5352b;background:#fdf3f1}
+tr.group td{font-weight:bold;color:#0b3d6b;background:#eef3f8}
+table.fnf td{width:33%}table.fnf ul{margin:0;padding-left:16px}
+table.fnf th.fav{background:#dff0e3;color:#1b6e2d}table.fnf th.unf{background:#fbe3e0;color:#a11}table.fnf th.att{background:#fff1d6;color:#8a5a10}
+.dlegend{font-size:8.5pt;color:#555;margin:2px 0 8px}
+p.na{font-size:9.5pt;color:#555;font-style:italic}
+</style></head><body>
+
+<div class="cover">
+<div class="org">CONTOSO GROUP</div>
+<h1>{{PARENT}} — Executive Report</h1>
+<div class="sub">{{SUBTITLE}}</div>
+<table class="meta">
+<tr><td>Reporting period</td><td>{{PERIOD}} {{"(data to <earliest as-of>)" when sources stop before the period ends}}</td></tr>
+<tr><td>Scope</td><td>{{SCOPE e.g. Egypt · KSA}}</td></tr>
+<tr><td>Prepared by</td><td>Generated from Dataverse submissions — {{DEPARTMENT}}</td></tr>
+<tr><td>Issue date</td><td>{{TODAY}}</td></tr>
+<tr><td>Version · Data cut-off</td><td>v1.0 · {{CUTOFF}}</td></tr>
+<tr><td>Coverage</td><td>{{X}} of {{N}} child reports submitted ({{PCT}}%)</td></tr>
+<tr><td>AI content</td><td>{{a}} <span class="ai-c">AI-computed</span> figures · {{b}} <span class="ai-a">AI analysis</span> statements · {{c}} <span class="ai-r">AI-recommended</span> decisions · {{d}} differences flagged — review in Appendix C · Mode: {{Standard | Strict (facts only)}}</td></tr>
+</table>
+<div class="legend">Untagged content is taken from the submitted child reports. Tagged content was added by AI and must be reviewed (Appendix C).</div>
+</div>
+
+<h2>1. Executive summary</h2>
+<h3>1.1 Executive conclusion</h3>
+<p>{{4–6 sentences: headline position with figures, main cause, what leadership must decide. Tag each AI sentence, e.g. "…the main cause is staffing. <span class="ai-a">AI analysis</span>"}}</p>
+<h3>1.2 Key messages</h3>
+<ol class="km">
+<li><b>{{Bold one-line claim.}}</b> <span class="ai-a">AI analysis</span> {{Figures from the files (untagged); a computed total → "<amount> <span class="ai-c">AI-computed</span>"}}</li>
+</ol>
+<h3>1.3 Performance at a glance <span class="ai-a">AI analysis</span></h3>
+<table class="fnf"><tr><th class="fav">Favourable</th><th class="unf">Non-favourable</th><th class="att">Needs attention</th></tr>
+<tr><td><ul><li>{{Unit — % of target; vs last year}}</li></ul></td><td><ul><li>{{Unit — % of target; gap}}</li></ul></td><td><ul><li>{{Unit — on target but with a risk signal stated in the file}}</li></ul></td></tr></table>
+<p><b>Best:</b> {{entity (driver)}} · <b>Weakest:</b> {{entity (driver)}}</p>
+<!-- When no measure has a target or comparison, replace the table and the line above with:
+<p class="na"><b>Not applicable:</b> {{the submitted files report status, not targets}}</p> -->
+<h3>1.4 Snapshot</h3>
+<table><tr><th>Sector / sub-report</th><th>Headline KPI ACH</th><th>Revenue / volume ACH</th><th>vs last year</th><th>vs last month</th><th>YTD ACH</th><th>Delayed projects</th><th>Coverage</th><th>Headline</th></tr>
+<tr><td></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td><td></td></tr></table>
+
+<!-- K1 KPI tiles: 3–4 headline numbers. Keep the empty paragraph: without it Word merges the tiles into the table above. -->
+<p>&nbsp;</p>
+<table class="tiles"><tr>
+<td><div class="big">{{27%}}</div><div class="lab">{{Revenue achievement}}</div></td>
+<td><div class="big">{{EGP 37.8M}}</div><div class="lab">{{Gap to target}}</div></td>
+<td><div class="big">{{11 / 18}}</div><div class="lab">{{Reports submitted}}</div></td>
+<td><div class="big">{{7}}</div><div class="lab">{{Decisions needed}}</div></td>
+</tr></table>
+
+<!-- K2 Achievement bars: one row per entity/BU; width = min(Ach%,100); class g ≥ 90%, a 70–89%, r < 70% -->
+<div class="chart"><div class="ct">{{Achievement vs target by entity (MTD)}} {{<span class="ai-c">AI-computed</span> only if any Ach % was calculated}}</div>
+<table class="bar" title="bar">
+<tr><td class="lbl">{{Entity}}</td><td><table class="track" title="bar"><tr><td class="r" width="{{27}}%">&nbsp;</td><td class="t" width="{{73}}%">&nbsp;</td></tr></table></td><td class="val">{{27.1%}}</td></tr>
+</table></div>
+
+<h2>2. Coverage at a glance</h2>
+<table><tr><th>Sub-report</th><th class="n">Children</th><th class="n">On time</th><th class="n">Late</th><th class="n">Missing</th><th class="n">Coverage</th><th>Not readable</th></tr></table>
+<!-- K3 Coverage strip: widths = share of children; g on time, a late, r missing -->
+<div class="chart"><div class="ct">{{Submission status of the N child reports}}</div>
+<table class="track" title="bar"><tr><td class="g" width="{{56}}%" style="color:#fff">&nbsp;{{10 on time}}</td><td class="a" width="{{5}}%">&nbsp;</td><td class="r" width="{{39}}%" style="color:#fff">&nbsp;{{7 missing}}</td></tr></table>
+<div class="src">{{Green on time · amber late (1) · red missing}}</div></div>
+
+<!-- D1 Report tree diagram (SVG; build-docx.ps1 turns it into an image for Word). Boxes: parent → sub-reports → children; fill by status. -->
+<svg width="900" height="260" viewBox="0 0 900 260" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="11">
+<rect x="350" y="10" width="200" height="34" rx="6" fill="#0b3d6b"/><text x="450" y="32" fill="#fff" text-anchor="middle" font-weight="bold">{{Parent report}}</text>
+<line x1="450" y1="44" x2="150" y2="80" stroke="#7f93a8"/><line x1="450" y1="44" x2="450" y2="80" stroke="#7f93a8"/><line x1="450" y1="44" x2="750" y2="80" stroke="#7f93a8"/>
+<rect x="70" y="80" width="160" height="28" rx="5" fill="#1f5a8a"/><text x="150" y="99" fill="#fff" text-anchor="middle">{{Unit A (x/y)}}</text>
+<rect x="80" y="125" width="140" height="22" rx="4" fill="#2e8b57"/><text x="150" y="140" fill="#fff" text-anchor="middle" font-size="10">{{Child · on time}}</text>
+<rect x="80" y="152" width="140" height="22" rx="4" fill="#c0392b"/><text x="150" y="167" fill="#fff" text-anchor="middle" font-size="10">{{Child · missing}}</text>
+<text x="10" y="250" font-size="10" fill="#555">Green = on time · Amber = late · Red = missing</text>
+</svg>
+
+<!-- K4 Stacked mix bar (e.g. impact type: conversion / throughput / SLA), one row per entity. Always followed by the legend. -->
+<div class="chart"><div class="ct">{{Root-cause mix by entity}}</div>
+<table class="bar" title="bar"><tr><td class="lbl">{{Entity}}</td><td><table class="track" title="bar"><tr><td class="cv1" width="{{53}}%" style="color:#fff">&nbsp;{{Conv 53%}}</td><td class="cv2" width="{{36}}%">&nbsp;{{Thr 36%}}</td><td class="cv3" width="{{11}}%">&nbsp;{{SLA}}</td></tr></table></td><td class="val">&nbsp;</td></tr></table>
+<div class="dlegend">{{Conversion = share of the gap from leads not converting · Throughput = share from capacity / volume · SLA = share from turnaround and service delays (use the file's own definitions when given)}}</div></div>
+
+<h2>3. Performance by sub-report</h2>
+<h3>3.1 {{Sub-report}} — {{Child}}</h3>
+<p class="about"><b>About this report:</b> {{what it is for}} · {{period}} · {{scope}} · {{BUs / regions covered}}</p>
+<table class="basis"><tr><td>Source report(s)</td><td><a href="{{URL}}">{{FILE}}</a> · {{PERIOD}} · as of {{W4 / 31 Oct / October close}} · <span class="ok">On time</span> · uploaded {{DATE}}</td></tr></table>
+<h4>Egypt</h4>
+<table><tr><th>Measure</th><th class="n">Baseline</th><th class="n">Actual</th><th class="n">Target</th><th class="n">Deficit vs target</th><th class="n">Ach %</th><th class="n">Growth vs baseline</th></tr></table>
+<!-- A table with a total: class="sum"; parts + recon rows must equal the total row (check_report.py verifies it). Name exactly what the total covers. -->
+<table class="sum"><tr><th>{{BU / line}}</th><th class="n">Actual (EGP)</th><th class="n">Target (EGP)</th><th class="n">Ach %</th></tr>
+<tr><td>{{BU / line}}</td><td class="n">{{actual}}</td><td class="n">{{target}}</td><td class="n">{{ach %}}</td></tr>
+<tr class="recon"><td>Unexplained difference vs stated total (possible double count) — see data issues</td><td class="n">{{stated total − sum of parts}}</td><td class="n"></td><td class="n"></td></tr>
+<tr class="total"><td>{{Total — name exactly what it covers}}</td><td class="n">{{stated total}}</td><td class="n">{{…}}</td><td class="n">{{…}}</td></tr></table>
+<div class="src">{{Sources: file A to W3 · file B to day 26 · file C W4 (only when one table mixes sources)}}</div>
+<!-- Comparisons: add these columns to the achievement table whenever the files give them -->
+<table><tr><th>Measure</th><th class="n">Actual</th><th class="n">Same month last year</th><th class="n">vs last year</th><th class="n">Last month</th><th class="n">vs last month</th><th class="n">YTD actual</th><th class="n">YTD target</th><th class="n">YTD ACH</th></tr></table>
+<!-- Unit table (country / branch / BU / specialty) only when the files report by unit; columns = what the file gives -->
+<table class="sum"><tr><th>{{Unit}}</th><th class="n">{{Measure 1}}</th><th class="n">{{Measure 2}}</th><th class="n">Target</th><th class="n">Ach %</th></tr>
+<tr><td>{{unit}}</td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td></tr>
+<tr class="total"><td>{{Total — what it covers}}</td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td></tr></table>
+<!-- Profitability (when a P&L tab exists) -->
+<table><tr><th>Entity</th><th class="n">Revenue</th><th class="n">EBITDA</th><th class="n">EBITDA margin</th><th class="n">Net profit</th><th class="n">Net margin</th><th class="n">Cost ratio (target)</th></tr>
+<tr><td>{{entity · period}}</td><td class="n">{{revenue}}</td><td class="n">{{EBITDA}}</td><td class="n">{{margin}}</td><td class="n">{{net profit}}</td><td class="n">{{net margin}}</td><td class="n">{{cost ratio (target)}}</td></tr></table>
+<!-- Only when a P&L tab exists; delete otherwise. Use the file's own line labels. -->
+<h4>Drivers</h4>
+<ul><li>{{driver as the file states it, with its figures}} {{<span class="ai-a">AI analysis</span> only on an interpretation the file doesn't state}}</li></ul>
+<!-- Project table: off-track and decision lines only (the rest counted and listed in Appendix B); status in the file's words; group rows by the file's units -->
+<table><tr><th>Strategy / Project</th><th>Status (file)</th><th>Key update / gap</th><th>Root cause</th><th>Next action</th><th>Owner</th><th>Due</th></tr>
+<tr class="group"><td colspan="7">{{unit}}</td></tr>
+<tr><td>{{line}}</td><td>{{status exactly as written}}</td><td>{{update}}</td><td>{{cause from the file}}</td><td>{{action}}</td><td>{{owner from the file}}</td><td>{{due from the file}}</td></tr></table>
+<p class="src">{{N other plan lines on track or with no target this period — listed in Appendix B}}</p>
+<!-- Zero-line table: lines at or near 0% of target; status and blocker in the file's words, no stage ladder -->
+<table><tr><th>Line</th><th class="n">Target</th><th>Status and blocker (file)</th><th>Corrective action</th><th>Owner</th><th>Due</th></tr>
+<tr><td>{{line}}</td><td class="n">{{…}}</td><td>{{status and blocker as written, or "Status not stated in source"}}</td><td>{{…}}</td><td>{{…}}</td><td>{{…}}</td></tr></table>
+<p class="src">{{Raw data: <file> — rows, totals, split by the file's grouping column (aggregates only, no personal data) <span class="ai-c">AI-computed</span>}}</p>
+<ul><li><b>Diagnostic — {{class}}:</b> {{evidence}} {{<span class="ai-a">AI analysis</span> when the cause is inferred, not stated in the file}}</li></ul>
+<!-- Difference flag, inside any table cell: -->
+<!-- <td class="n">{{value in report}} (in report) · <span class="diff">{{computed value}}</span> <span class="ai-c">AI-computed</span></td> -->
+<h4>Saudi Arabia (KSA)</h4>
+
+<!-- D2 Funnel diagram (SVG), when the files give a lead/case funnel: bar widths proportional to the first stage -->
+<svg width="900" height="170" viewBox="0 0 900 170" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="11">
+<text x="0" y="14" font-weight="bold" fill="#0b3d6b">{{Funnel title}}</text>
+<rect x="150" y="25" width="600" height="24" fill="#2f6fb3"/><text x="140" y="42" text-anchor="end">{{Leads}}</text><text x="756" y="42">{{5,565}}</text>
+<rect x="150" y="55" width="{{178}}" height="24" fill="#5b8fc9"/><text x="140" y="72" text-anchor="end">{{Reached}}</text><text x="{{334}}" y="72">{{1,652}}</text>
+<rect x="150" y="85" width="{{15}}" height="24" fill="#9bbbe0"/><text x="140" y="102" text-anchor="end">{{Booked}}</text><text x="{{171}}" y="102">{{136}}</text>
+</svg>
+
+<h2>4. Where the value is lost and why</h2>
+<h3>4.1 Findings by cause</h3>
+<!-- One row per significant finding, grouped by cause. Root cause: file's words, inferred (AI analysis + evidence) or "Needs investigation". Impact: EGP with formula in Appendix C, or "not quantifiable from the files". -->
+<table class="insight5"><tr><th>Observation</th><th>Variance</th><th>Root cause</th><th>Financial impact</th><th>Implication</th></tr>
+<tr class="group"><td colspan="5">{{cause group (file's wording or diagnostic class)}}</td></tr>
+<tr><td>{{what happened, from the file}}</td><td>{{actual vs target}} {{<span class="ai-c">AI-computed</span> if calculated}}</td><td>{{cause stated in the file / evidenced AI analysis / "Needs investigation"}}</td><td>{{amount with formula in Appendix C, or "not quantifiable from the files"}}</td><td>{{why it matters}} <span class="ai-a">AI analysis</span></td></tr></table>
+<!-- When there are no gaps against target, replace the table with:
+<p class="na"><b>Not applicable:</b> {{no gaps against target in the submitted files}}</p> -->
+<h3>4.2 How the numbers connect <span class="ai-a">AI analysis</span></h3>
+<!-- Only links with two sourced facts, naming both sources; delete this subsection when there are none -->
+<ul><li>{{fact from file A}} + {{fact from file B}} → {{the link}}</li></ul>
+<h3>4.3 Trend</h3>
+<!-- Only with at least three period points. Run-rate only here, labelled "if the pace continues" -->
+<table><tr><th>Measure</th><th class="n">{{P1}}</th><th class="n">{{P2}}</th><th class="n">{{P3}}</th><th class="n">If the pace continues <span class="ai-c">AI-computed</span></th></tr>
+<tr><td>{{measure}}</td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td></tr></table>
+<p class="src">{{Next period: only what the files book or plan.}}</p>
+<h3>4.4 Top gaps and delayed work</h3>
+<!-- K5 Gap share bars: each row = deficit as % of the total gap; colour b -->
+<div class="chart"><div class="ct">{{Share of the total gap}}</div>
+<table class="bar" title="bar"><tr><td class="lbl">{{Gap item}}</td><td><table class="track" title="bar"><tr><td class="b" width="{{30}}%">&nbsp;</td><td class="t" width="{{70}}%">&nbsp;</td></tr></table></td><td class="val">{{EGP 11.4M · 30%}}</td></tr></table></div>
+<table><tr><th>#</th><th>Child</th><th>Region</th><th class="n">Gap</th><th class="n">% of total gap</th><th class="n">Cumulative %</th></tr></table>
+<table><tr><th>Child</th><th>Delayed project</th><th>Diagnostic gap / root cause</th><th>Owner</th><th>Decision needed</th></tr></table>
+
+<!-- Section numbers: renumber 1..n after deleting optional sections (e.g. no Committees → Decisions is 5). -->
+<h2>5. Committees (TOT / Digitalization)</h2>
+<table><tr><th>Function</th><th>Held</th><th class="n">Score</th><th>Open actions</th><th>Escalation</th></tr></table>
+
+<h2>6. Decisions for leadership</h2>
+<div class="insight"><b>Insight</b> {{what the decisions have in common}} <span class="ai-a">AI analysis</span></div>
+<table><tr><th>#</th><th>Decision or unblock needed</th><th>Owner to act</th><th>What it releases</th><th>Child / sector</th><th>Due</th><th>Priority</th><th>Level</th><th>Origin</th></tr>
+<tr><td>1</td><td>{{decision stated in the file}}</td><td>{{owner}}</td><td>{{releases}}</td><td>{{child}}</td><td>{{due}}</td><td>{{High}}</td><td>{{Top management}}</td><td>Requested by {{child report}}</td></tr>
+<tr><td>2</td><td>{{decision proposed from a delay/gap}}</td><td>{{owner from file, or "To be assigned"}}</td><td>{{releases}} <span class="ai-a">AI analysis</span></td><td>{{child}}</td><td>{{due from file, or "—"}}</td><td>{{Medium}} <span class="ai-a">AI analysis</span></td><td>{{Operational}}</td><td><span class="ai-r">AI-recommended</span></td></tr></table>
+
+<h2>7. Coverage table</h2>
+<table><tr><th>#</th><th>Sub-report</th><th>Child report</th><th>Status</th><th class="n">Files</th><th>Latest file used</th><th>Note</th></tr></table>
+
+<h2>8. Data issues and reporting integrity</h2>
+<ul><li>{{issue → reconciliation needed}}</li></ul>
+<h3>Differences between AI-computed and reported figures</h3>
+<table><tr><th>Child</th><th>Measure</th><th class="n">In report</th><th class="n">AI-computed</th><th class="n">Difference</th><th>Likely reason</th><th>Reconcile with</th></tr></table>
+<h3>Reconciliation</h3>
+<table><tr><th>Child</th><th>Measure</th><th class="n">Parts / value A (source, as of)</th><th class="n">Total / value B (source, as of)</th><th class="n">Gap</th><th>Likely cause</th><th>Owner to reconcile</th></tr></table>
+<h3>Source-of-record choices</h3>
+<table><tr><th>Child</th><th>Measure</th><th>Used (file, as of)</th><th>Not used (file, as of)</th><th>Rule</th></tr>
+<tr><td>{{child}}</td><td>{{measure}}</td><td>{{file · as of}}</td><td>{{file · as of}}</td><td>{{rule applied, e.g. month-close beats weekly}}</td></tr></table>
+<h3>Stale sources and figures to agree</h3>
+<ul><li>{{Tab / dashboard dated before the period → "send the October version"}}</li><li>{{Two baselines for the same measure → "Agree one official baseline for <measure>" — owners}}</li></ul>
+
+<h2>Appendix A — Sources</h2>
+<table><tr><th>Child report</th><th>File</th><th>Period</th><th>Uploaded</th><th>Used for</th></tr></table>
+
+<h2>Appendix B — Source notes per child</h2>
+<!-- The facts extracted from each child's files (the working notes), one block per child, so the report carries its own evidence. -->
+<h3>{{Child report}}</h3>
+<p class="src">{{Files · period · status}}</p>
+<ul><li>{{fact from the file (untagged)}}</li><li>{{calculated fact}} <span class="ai-c">AI-computed</span></li></ul>
+<table class="tabs"><tr><th>File</th><th>Tab</th><th>Read / Skipped</th><th>What it gave / why skipped</th></tr>
+<tr><td>{{file}}</td><td>{{P&amp;L October}}</td><td>Read</td><td>{{EBITDA, net profit}}</td></tr>
+<tr><td>{{file}}</td><td>{{Lists Ref}}</td><td>Skipped</td><td>{{reference list}}</td></tr></table>
+<p class="src"><b>Still not stated in any file:</b> {{owner / due date missing for …}}</p>
+
+<h2>Appendix C — Reviewer checklist: AI content to approve</h2>
+<p>Approve or correct each item before this report is published or circulated. Totals: {{a}} AI-computed · {{b}} AI analysis · {{c}} AI-recommended · {{d}} differences.</p>
+<table><tr><th>#</th><th>Section</th><th>Item</th><th>Type</th><th>Basis (files / formula / reasoning)</th><th>Approved</th><th>Comment</th></tr>
+<tr><td>1</td><td>{{6}}</td><td>{{short quote}}</td><td><span class="ai-r">AI-recommended</span></td><td>{{from delayed project X in file Y}}</td><td>☐</td><td></td></tr></table>
+<p>Reviewed by ______________________ &nbsp;&nbsp; Date ____________</p>
+</body></html>

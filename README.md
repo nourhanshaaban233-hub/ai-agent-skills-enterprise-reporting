@@ -1,0 +1,180 @@
+# 🤖 Claude Agent Skills for Enterprise Reporting & Delivery
+
+Production **Claude skills** I designed and run in an enterprise Microsoft 365 / Dataverse / Azure DevOps environment. They turn Claude into a governed assistant that **reads live business data, follows the team's agreed rules, checks its own output, and never invents facts**.
+
+![Claude](https://img.shields.io/badge/Claude-Agent%20Skills-D97757)
+![Dataverse](https://img.shields.io/badge/Microsoft-Dataverse-0B556A)
+![SharePoint](https://img.shields.io/badge/SharePoint-Graph%20%2F%20REST-038387)
+![Azure DevOps](https://img.shields.io/badge/Azure%20DevOps-REST%20API-0078D7)
+![Python](https://img.shields.io/badge/Python-quality%20gate-3776AB?logo=python&logoColor=white)
+
+> **Sanitised for publication.** Tenant addresses, environment and record IDs, people, team rosters and every real report or data file have been removed or replaced with placeholders (`yourorg.crm.dynamics.com`, `contoso.sharepoint.com`, `DOMAIN\user01`, `Business Unit A`). The logic, prompts, rules and scripts are the real ones.
+
+---
+
+## Skills in this repo
+
+| Skill | What it does | Highlights |
+|---|---|---|
+| [**Executive Report Consolidation & Decision Intelligence**](skills/executive-report-consolidation-decision-intelligence) | Builds a department's executive (parent) report from the child reports teams submit: **live Dataverse → SharePoint files → one report in HTML + Word (A4)** | Guided conversation · report-tree walk · gap filling · charts from source numbers · 14-rule quality gate · AI-content tags · reviewer checklist · v1.9.1 in the org plugin library |
+| [**Azure DevOps EA Tasks**](skills/azure-devops-ea-tasks) | Lets every member of the Enterprise Architecture team manage Epics → Features → Backlog items → Tasks in Azure DevOps Server by chatting, one item or in bulk from Excel | Team rules enforced by script · server-checked preview before saving · undo · 4 h/day compliance policy · data-quality and sprint reports · weekly updates posted to Dataverse |
+| [`dataverse-migration-rules`](skills/small-skills/dataverse-migration-rules) | Standing rules, environments, backups and change log for any read/write on the SharePoint & Teams Dataverse tables | Loaded first, so every other skill follows the same guard-rails |
+| [`live-team-patch`](skills/small-skills/live-team-patch) | Mirrors one department's data (21 tables) from the build environment to Live | Dry run · keeps original IDs · optional delete of stale rows · log |
+| [`report-structure-upload`](skills/small-skills/report-structure-upload) | Turns a department's new report-structure Excel into report-reference rows | Review sheet first, with the mapping explained |
+| [`reports-data-quality`](skills/small-skills/reports-data-quality) | Re-runs the data-quality checks that block the reporting cycle and refreshes the dashboard | Blank or missing data found before month end |
+| [`site-hero-images`](skills/small-skills/site-hero-images) | Sets the banner image per department SharePoint homepage through Dataverse | Content managed as data, not page edits |
+
+---
+
+## 1 · Executive Report Consolidation & Decision Intelligence
+
+### Architecture: four layers, one direction of flow
+
+```mermaid
+flowchart LR
+    subgraph SP["📁 SharePoint · where files live"]
+        A1[Smart Content Hub uploader<br/>pick report + period, upload]
+        A2[Report folder per reference<br/>site + library + folder path]
+        A3[Department sites]
+    end
+
+    subgraph DV["🗄️ Dataverse · source of truth"]
+        B1[Report reference<br/>key · department · frequency ·<br/>folder path · due-date rule]
+        B2[Report tree<br/>parent ← child links, multi-level]
+        B3[Submission<br/>year · month · week ·<br/>on time / late · latest file]
+        B4[Submission file<br/>name · link · drive id · item id]
+        B1 --> B2
+        B1 -->|1 → many| B3
+        B3 -->|1 → n| B4
+    end
+
+    subgraph SK["🤖 Claude skill · reads, then writes"]
+        C1[Choose<br/>department → report → month → week]
+        C2[Collect<br/>walk the tree · each child's<br/>submission and files]
+        C3[Fill a gap<br/>user pastes a link →<br/>checked → registered]
+        C4[Read & write<br/>files in memory · facts only ·<br/>charts from the same numbers]
+        C1 --> C2 --> C3 --> C4
+    end
+
+    subgraph OUT["📄 Output · per parent, per period"]
+        D1[Executive report<br/>Word A4 + HTML]
+        D2[Coverage table<br/>on time · late · missing]
+        D3[Appendix · source notes]
+        D4[Publish with approval<br/>recorded as the parent's submission]
+    end
+
+    SP --> DV --> SK --> OUT
+```
+
+### End-to-end flow
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant T as Team
+    participant H as Smart Content Hub
+    participant D as Dataverse
+    participant U as User
+    participant C as Claude skill
+    participant S as SharePoint
+    T->>H: Upload child report into its reference folder
+    H->>D: Register submission + file (on time / late vs due date)
+    U->>C: "Generate the Strategy report for October"
+    C->>D: Walk the report tree, list each child's latest submission
+    C-->>U: Missing child? Ask for a link
+    U->>C: Pastes link
+    C->>D: Check report + period, register the file
+    C->>S: Read every file (docx, xlsx, pptx, pdf, csv) in memory
+    C->>C: Write report, build charts, run quality gate (14 checks)
+    C-->>U: Report + reviewer checklist
+    U->>C: Approve
+    C->>S: Upload to the parent's folder
+    C->>D: Record as the parent's submission
+```
+
+### Guard-rails against hallucination
+
+- Status and blockers are quoted in the **files' own words**.
+- Impact figures only from formulas whose inputs are **all in the files**.
+- Links between reports only with **two sourced facts**.
+- "Needs investigation", "not quantifiable" or "Not stated in source" instead of a guess.
+- No personal data (names, phones, IDs). The quality gate blocks the report if any appears.
+- Every AI-written sentence is tagged so reviewers can see what was inferred.
+
+### Quality gate: `scripts/check_report.py`
+
+A deterministic Python check that must exit 0 before a report is delivered. It has **14 FAIL rules** and **4 WARN rules**, for example:
+- **F3:** every total row must equal the sum of the rows above it (cross-footing).
+- **F4:** every reporting-basis box must state "as of".
+- **F12:** no insight without a root cause and a financial impact.
+- **F13:** the AI-content counts on the cover must match the tags actually used.
+- **F14:** no personal data, such as phone numbers or long IDs.
+- **W1:** any headline figure that appears nowhere else in the report is flagged.
+
+```bash
+python scripts/check_report.py "Strategy report - Oct 2026.html"
+python scripts/html_to_docx.py "Strategy report - Oct 2026.html"   # Word (A4) from the same template
+```
+
+### Release history (excerpt)
+
+| Version | Change |
+|---|---|
+| 1.5 | Online mode in claude.ai, AI tags, strict mode, reviewer checklist, one template for HTML + Word |
+| 1.6 | Validation gate: source of record, totals vs parts, as-of dates, reconciliation |
+| 1.7 | Reads every tab of every workbook; owners and dates from plans; approvals → decisions |
+| 1.8 | Analysis layer: compare, classify, connect, root cause, impact, trend, insight table |
+| 1.9 | Generic rules for any department; privacy rule and masking; checker blocks personal data |
+
+Reviewers raised **46 feedback points**. **40 were solved in the skill (87%)**.
+
+---
+
+## 2 · Azure DevOps EA Tasks
+
+```mermaid
+flowchart LR
+    U[Team member<br/>'log 3h on my task',<br/>'upload my tasks'] --> SK[Claude skill]
+    X[Excel bulk template] --> SK
+    SK --> R{Team rules<br/>enforced by ado.ps1}
+    R -->|blocked| E[Explain the rule<br/>and how to fix]
+    R -->|ok| P[Server-checked preview]
+    P -->|user confirms| ADO[(Azure DevOps Server<br/>REST API)]
+    ADO --> UNDO[Undo log]
+    ADO --> REP[Reports: per person · group ·<br/>sprint · 4 h/day compliance ·<br/>data quality]
+    ADO --> WK[Weekly update script] --> DV[(Dataverse<br/>project hub)]
+```
+
+- **Work-item hierarchy:** Epic (project) → Feature (phase) → Backlog item (milestone) → Task.
+- **Actions:** add, update, log hours, close, move sprint, reassign, delete. One at a time or in bulk from Excel.
+- **Rules are code, not prompts.** `ado.ps1` checks titles, parents, owners, dates and hours before anything is saved, and the skill explains *why* when a rule blocks a change.
+- **Compliance:** checks every member against the *Repetitive Non-Compliance Policy* (4 hours logged per working day).
+- **Setup:** copy `references/team.example.json` to `team.json` and fill in your team.
+
+---
+
+## Repository structure
+
+```
+skills/
+├── executive-report-consolidation-decision-intelligence/
+│   ├── .claude-plugin/plugin.json
+│   └── skills/…/
+│       ├── SKILL.md                 # the skill: conversation, steps, rules
+│       ├── references/              # report template (HTML + MD), online mode
+│       └── scripts/                 # dv-*.js (Dataverse), sp-*.js (SharePoint),
+│                                    # check_report.py, html_to_docx.py, build-docx.ps1
+├── azure-devops-ea-tasks/
+│   ├── SKILL.md
+│   ├── references/                  # process, sprints, example roster & project map
+│   └── scripts/                     # ado.ps1, bulk_template.py, weekly updates
+└── small-skills/                    # 5 focused skills for the Dataverse migration
+```
+
+## Install
+
+Copy a skill folder into your Claude skills directory, or zip the plugin folder and add it as an organisation plugin in claude.ai. Then replace the placeholders (`yourorg`, `contoso`, `your-ado-server`) with your own environment.
+
+---
+
+**Nourhan Aly El-Deweek** · [LinkedIn](https://www.linkedin.com/in/nourhan-aly-el-deweek-09853a221)

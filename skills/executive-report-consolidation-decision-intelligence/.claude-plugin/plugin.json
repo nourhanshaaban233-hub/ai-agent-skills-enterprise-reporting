@@ -1,0 +1,6 @@
+{
+  "name": "executive-report-consolidation-decision-intelligence",
+  "version": "1.9.1",
+  "description": "Executive Report Consolidation & Decision Intelligence: consolidates child report submissions from live Dataverse and SharePoint into one executive report (Word, A4) per parent report and period, with charts, coverage, decisions for leadership and source notes. Works in the Claude desktop app and online in claude.ai with the Microsoft Dataverse, Contoso Claude MIP Decrypt and Microsoft 365 connectors.",
+  "author": { "name": "Contoso Group - Strategy / Enterprise Architecture" }
+}

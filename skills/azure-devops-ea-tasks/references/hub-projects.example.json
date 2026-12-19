@@ -1,0 +1,15 @@
+{
+  "_about": "Example mapping of Dataverse project-hub records to Azure DevOps epics (fake IDs).",
+  "projects": [
+    {
+      "hubId": "00000000-0000-0000-0000-000000000001",
+      "name": "Example Project A",
+      "adoEpicId": 101
+    },
+    {
+      "hubId": "00000000-0000-0000-0000-000000000002",
+      "name": "Example Project B",
+      "adoEpicId": 102
+    }
+  ]
+}

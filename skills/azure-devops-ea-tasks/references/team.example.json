@@ -1,0 +1,33 @@
+{
+  "_about": "Example roster (fake). Copy to team.json and fill in your own team.",
+  "groups": {
+    "G1": {
+      "name": "Group 1",
+      "senior": "DOMAIN\\lead01"
+    },
+    "G2": {
+      "name": "Group 2",
+      "senior": "DOMAIN\\lead02"
+    }
+  },
+  "people": [
+    {
+      "account": "DOMAIN\\manager01",
+      "name": "Example Manager",
+      "level": "Manager",
+      "group": ""
+    },
+    {
+      "account": "DOMAIN\\lead01",
+      "name": "Example Senior",
+      "level": "Senior",
+      "group": "G1"
+    },
+    {
+      "account": "DOMAIN\\user01",
+      "name": "Example Junior",
+      "level": "Junior",
+      "group": "G1"
+    }
+  ]
+}
