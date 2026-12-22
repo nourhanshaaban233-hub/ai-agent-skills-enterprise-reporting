@@ -1,11 +1,21 @@
-# 🗂️ Azure DevOps · EA Team Tasks
+# 🗂️ Azure DevOps Task Skill
 
-**"Log 3 hours on my data-model task", "upload my tasks from this Excel", "who is under 4 hours a day this sprint?"** This skill lets every member of an Enterprise Architecture team manage their Azure DevOps work by chatting. The team's rules are enforced **by script, not by prompt**.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="overview-dark.svg">
+  <img src="overview-light.svg" width="100%" alt="The rules are checked before anything is saved. A chat message asks to log 3 hours. A preview shows the checks before the Save button. 4 hours a day, the rule it checks. Undo for every change.">
+</picture>
 
-![Claude](https://img.shields.io/badge/Claude-Agent%20Skill-D97757)
-![Azure DevOps](https://img.shields.io/badge/Azure%20DevOps%20Server-REST%20API-0078D7)
-![PowerShell](https://img.shields.io/badge/PowerShell-ado.ps1-5391FE?logo=powershell&logoColor=white)
-![Python](https://img.shields.io/badge/Python-bulk%20template-3776AB?logo=python&logoColor=white)
+Team members type "log 3 hours on my data-model task" and the AI assistant updates Azure DevOps for them.
+
+- **Problem:** Updating many tasks by hand is slow, and it is easy to miss hours, owners or proof of work.
+- **What I did:** Built a skill that adds, updates and closes tasks from a chat or an Excel file. A script checks the team's rules, not the AI.
+- **Result:** Every change is shown before it is saved, and can be undone. It also checks the policy of 4 logged hours per working day.
+
+**[Read the skill](SKILL.md)** · **[See the script](scripts/ado.ps1)** · [Set it up](#set-up)
+
+*Claude, Azure DevOps Server, PowerShell, Python, Excel*
+
+> **Work project.** The logic and structure are real. Company names, addresses, people and data were removed.
 
 ---
 

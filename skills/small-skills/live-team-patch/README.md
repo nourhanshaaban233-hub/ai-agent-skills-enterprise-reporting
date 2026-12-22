@@ -2,8 +2,7 @@
 
 **"Migrate all Finance data to Live."** This skill mirrors one department's rows across all 21 migration tables from staging to Live. It keeps original IDs, optionally removes Live rows staging no longer has, syncs plan columns and logs everything.
 
-![Claude](https://img.shields.io/badge/Claude-Agent%20Skill-D97757)
-![Dataverse](https://img.shields.io/badge/Dataverse-batch%20POST-0B556A)
+*Claude, Dataverse*
 
 ---
 

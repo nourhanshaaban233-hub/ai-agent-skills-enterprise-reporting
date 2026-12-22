@@ -1,12 +1,21 @@
-# 🧠 Executive Report Consolidation & Decision Intelligence
+# 🧠 Executive Report Skill
 
-**Ask Claude for "the Strategy report for October" and it builds it for you.** It walks the report tree in Dataverse, reads every child report the teams uploaded to SharePoint, and writes one executive report in Word (A4) and HTML. A 14-rule quality gate must pass before you see it.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="overview-dark.svg">
+  <img src="overview-light.svg" width="100%" alt="Claude reads the team reports and writes the summary. Excel, Word, PowerPoint and PDF files go in, the AI writes, 14 checks must pass, and one report comes out. 5–20 team reports in each one. 14 checks before you see it.">
+</picture>
 
-![Claude](https://img.shields.io/badge/Claude-Agent%20Skill-D97757)
-![Version](https://img.shields.io/badge/version-1.9.1-0A7D70)
-![Dataverse](https://img.shields.io/badge/Dataverse-Web%20API-0B556A)
-![SharePoint](https://img.shields.io/badge/SharePoint-Graph%20%2F%20REST-038387)
-![Python](https://img.shields.io/badge/Python-quality%20gate-3776AB?logo=python&logoColor=white)
+Ask for "the Strategy report for October" and the AI assistant builds it: it finds the team reports, reads them, and writes one executive report in Word and as a web page.
+
+- **Problem:** Managers wrote these reports by hand from 5 to 20 team reports. It took days, and numbers were copied with mistakes.
+- **What I did:** Built a guided skill for Claude that reads the live files, names its sources, and must pass 14 checks before anyone sees the report.
+- **Result:** Reviewers raised 46 points and 40 (87%) were solved. Anything not in the source says so, instead of a guess.
+
+**[Read the skill](skills/executive-report-consolidation-decision-intelligence/SKILL.md)** · **[See the 14 checks](#quality-gate-scriptscheck_reportpy)** · [How it avoids made-up facts](#guard-rails-against-hallucination)
+
+*Claude, Dataverse, SharePoint, Python · Version 1.9.1*
+
+> **Work project.** The logic and structure are real. Company names, addresses, people and data were removed.
 
 ---
 

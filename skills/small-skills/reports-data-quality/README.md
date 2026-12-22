@@ -2,9 +2,7 @@
 
 **Find every report that will break the reporting cycle before month end.** This read-only skill re-runs the checks on Live and refreshes a dashboard and an Excel workbook (Summary / Issue rows / Per report).
 
-![Claude](https://img.shields.io/badge/Claude-Agent%20Skill-D97757)
-![Read only](https://img.shields.io/badge/Mode-read--only-2E7D32)
-![Dashboard](https://img.shields.io/badge/Output-Dashboard%20%2B%20Excel-2C62A0)
+*Claude, Dataverse, Excel · Reads data only, never changes it*
 
 ---
 

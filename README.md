@@ -1,14 +1,21 @@
-# 🤖 Claude Agent Skills for Enterprise Reporting & Delivery
+# 🤖 AI Skills for Company Reports and Tasks
 
-Production **Claude skills** I designed and run in an enterprise Microsoft 365 / Dataverse / Azure DevOps environment. They turn Claude into a governed assistant that **reads live business data, follows the team's agreed rules, checks its own output, and never invents facts**.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/overview-dark.svg">
+  <img src="assets/overview-light.svg" width="100%" alt="Executive reports built from live company data. A draft goes through 14 checks before it becomes an executive report. 87% of reviewer feedback solved. 7 AI skills in this project.">
+</picture>
 
-![Claude](https://img.shields.io/badge/Claude-Agent%20Skills-D97757)
-![Dataverse](https://img.shields.io/badge/Microsoft-Dataverse-0B556A)
-![SharePoint](https://img.shields.io/badge/SharePoint-Graph%20%2F%20REST-038387)
-![Azure DevOps](https://img.shields.io/badge/Azure%20DevOps-REST%20API-0078D7)
-![Python](https://img.shields.io/badge/Python-quality%20gate-3776AB?logo=python&logoColor=white)
+Seven skills I built for Claude, an AI assistant. The main one writes a department's executive report from live company data. Another updates tasks by chat.
 
-> **Sanitised for publication.** Tenant addresses, environment and record IDs, people, team rosters and every real report or data file have been removed or replaced with placeholders (`yourorg.crm.dynamics.com`, `contoso.sharepoint.com`, `DOMAIN\user01`, `Business Unit A`). The logic, prompts, rules and scripts are the real ones.
+- **Problem:** Managers wrote long reports by hand every month. AI can help, but it can also invent facts.
+- **What I did:** Taught the assistant the team's rules, connected it to the real data, and wrote a check that stops any report breaking one of 14 rules.
+- **Result:** Reviewers raised 46 points and 40 of them (87%) were solved in the skill.
+
+**[See the report skill](skills/executive-report-consolidation-decision-intelligence)** · **[See the task skill](skills/azure-devops-ea-tasks)** · [All seven skills](#skills-in-this-repo)
+
+*Claude skills, Dataverse, SharePoint, Azure DevOps, Python, PowerShell*
+
+> **Work project.** The logic and structure are real. Company names, addresses, people and data were removed. Addresses such as `yourorg.crm.dynamics.com` are placeholders.
 
 ---
 
@@ -26,8 +33,6 @@ Production **Claude skills** I designed and run in an enterprise Microsoft 365 /
 
 📖 **Every skill has its own README** with diagrams and design notes:
 [Executive Report Consolidation](skills/executive-report-consolidation-decision-intelligence/README.md) · [Azure DevOps EA Tasks](skills/azure-devops-ea-tasks/README.md) · [Migration skills overview](skills/small-skills/README.md) → [rules](skills/small-skills/dataverse-migration-rules/README.md) · [team patch](skills/small-skills/live-team-patch/README.md) · [structure upload](skills/small-skills/report-structure-upload/README.md) · [data quality](skills/small-skills/reports-data-quality/README.md) · [hero images](skills/small-skills/site-hero-images/README.md)
-
----
 
 ## 1 · Executive Report Consolidation & Decision Intelligence
 
@@ -145,8 +150,6 @@ python scripts/html_to_docx.py "Strategy report - Oct 2026.html"   # Word (A4) f
 
 Reviewers raised **46 feedback points**. **40 were solved in the skill (87%)**.
 
----
-
 ## 2 · Azure DevOps EA Tasks
 
 ```mermaid
@@ -183,8 +186,6 @@ flowchart LR
 - **Compliance:** checks every member against the *Repetitive Non-Compliance Policy* (4 hours logged per working day).
 - **Setup:** copy `references/team.example.json` to `team.json` and fill in your team.
 
----
-
 ## Repository structure
 
 ```
@@ -209,4 +210,4 @@ Copy a skill folder into your Claude skills directory, or zip the plugin folder 
 
 ---
 
-**Nourhan Aly El-Deweek** · [LinkedIn](https://www.linkedin.com/in/nourhan-aly-el-deweek-09853a221)
+**Nourhan Aly El-Deweek** · [LinkedIn](https://www.linkedin.com/in/nourhan-aly-el-deweek-09853a221) · [More projects](https://github.com/nourhanshaaban233-hub)

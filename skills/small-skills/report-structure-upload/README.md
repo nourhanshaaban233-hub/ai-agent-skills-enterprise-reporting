@@ -2,9 +2,7 @@
 
 **A department sends its new folder and report structure in Excel. This skill turns it into report-reference rows in Dataverse.** It reuses each report's existing metadata, places it in the right channel and folder, and shows a review workbook before anything is written.
 
-![Claude](https://img.shields.io/badge/Claude-Agent%20Skill-D97757)
-![Excel](https://img.shields.io/badge/Excel-draft%20workbook-217346?logo=microsoftexcel&logoColor=white)
-![Dataverse](https://img.shields.io/badge/Dataverse-report%20reference-0B556A)
+*Claude, Excel, Dataverse*
 
 ---
 

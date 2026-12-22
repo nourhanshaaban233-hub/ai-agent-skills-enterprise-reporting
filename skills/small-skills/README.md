@@ -2,9 +2,7 @@
 
 Five focused skills I used to move a **SharePoint & Teams governance model** (21 Dataverse tables: channel plans, folders, report references, submissions, site information) from a staging environment to Live. They were used safely, one department at a time, and every change was logged.
 
-![Claude](https://img.shields.io/badge/Claude-Agent%20Skills-D97757)
-![Dataverse](https://img.shields.io/badge/Dataverse-Web%20API-0B556A)
-![Python](https://img.shields.io/badge/Python-scripts-3776AB?logo=python&logoColor=white)
+*Claude, Dataverse, Python · Five small skills*
 
 ---
 

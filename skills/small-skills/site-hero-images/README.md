@@ -2,8 +2,7 @@
 
 **Give every department homepage its own banner, managed as data instead of page edits.** The image is stored on the site's row in Dataverse, and the department page API serves it behind the uploader bar.
 
-![Claude](https://img.shields.io/badge/Claude-Agent%20Skill-D97757)
-![Dataverse](https://img.shields.io/badge/Dataverse-image%20column-0B556A)
+*Claude, Dataverse, SharePoint*
 
 ---
 

@@ -2,8 +2,7 @@
 
 **The guard-rail skill.** Every other migration skill loads it first. It gives Claude the user's standing rules, the environments, the sign-in pattern, the key tables and where the change log lives, so no skill can act outside them.
 
-![Claude](https://img.shields.io/badge/Claude-Agent%20Skill-D97757)
-![Dataverse](https://img.shields.io/badge/Dataverse-Web%20API-0B556A)
+*Claude, Dataverse*
 
 ---
 
