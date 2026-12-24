@@ -1,9 +1,11 @@
 # 🧠 Executive Report Skill
 
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="overview-dark.svg">
-  <img src="overview-light.svg" width="100%" alt="Claude reads the team reports and writes the summary. Excel, Word, PowerPoint and PDF files go in, the AI writes, 14 checks must pass, and one report comes out. 5–20 team reports in each one. 14 checks before you see it.">
+  <img src="overview-light.svg" width="480" alt="Claude reads the team reports and writes the summary. Excel, Word, PowerPoint and PDF files go in, the AI writes, 14 checks must pass, and one report comes out. 5–20 team reports in each one. 14 checks before you see it.">
 </picture>
+</p>
 
 Ask for "the Strategy report for October" and the AI assistant builds it: it finds the team reports, reads them, and writes one executive report in Word and as a web page.
 

@@ -1,9 +1,11 @@
 # 🗂️ Azure DevOps Task Skill
 
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="overview-dark.svg">
-  <img src="overview-light.svg" width="100%" alt="The rules are checked before anything is saved. A chat message asks to log 3 hours. A preview shows the checks before the Save button. 4 hours a day, the rule it checks. Undo for every change.">
+  <img src="overview-light.svg" width="480" alt="The rules are checked before anything is saved. A chat message asks to log 3 hours. A preview shows the checks before the Save button. 4 hours a day, the rule it checks. Undo for every change.">
 </picture>
+</p>
 
 Team members type "log 3 hours on my data-model task" and the AI assistant updates Azure DevOps for them.
 
