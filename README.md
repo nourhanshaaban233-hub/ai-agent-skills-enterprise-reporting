@@ -1,9 +1,11 @@
 # 🤖 AI Skills for Company Reports and Tasks
 
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/overview-dark.svg">
-  <img src="assets/overview-light.svg" width="100%" alt="Executive reports built from live company data. A draft goes through 14 checks before it becomes an executive report. 87% of reviewer feedback solved. 7 AI skills in this project.">
+  <img src="assets/overview-light.svg" width="480" alt="Executive reports built from live company data. A draft goes through 14 checks before it becomes an executive report. 87% of reviewer feedback solved. 7 AI skills in this project.">
 </picture>
+</p>
 
 Seven skills I built for Claude, an AI assistant. The main one writes a department's executive report from live company data. Another updates tasks by chat.
 
