@@ -1,6 +1,6 @@
 ---
 name: report-structure-upload
-description: Turn a department's "new structure" Excel plus its old report reference into report rows in DT New (rpt_reportreference) - draft sheet for review, mapping explained, no folders created. Use when the user sends a new report/folder structure file and old reports (Report Calendar Reference CSV or the Report Reference table) and says "generate / upload the reports".
+description: Turn a department's "new structure" Excel plus its old report reference into report rows in DT New (rpt_reportreference) - draft sheet for review, mapping explained, no folders created. Use when the user sends a new report/folder structure file and old reports (Report Dates CSV or the Report Reference table) and says "generate / upload the reports".
 ---
 
 # Reports from a new structure file
@@ -10,7 +10,7 @@ Load `dataverse-migration-rules` first. Scripts are in `PDL\scripts`. The latest
 ## The user's rules for this job (29 Oct 2026, HR v2)
 1. **Only structure rows WITH an "Old report name" are reports.** Rows without one, or with ".", are folders.
 2. **The old name must exist in the report reference.** Take the metadata from the Report Reference table: the HR-department row with that name in DT New. That covers frequency, due weekday and day, region, BU, function, category, PDCA, reviewers, KPIs, processes, track submission and so on.
-   - If the name is only in `Report Calendar Reference (4).csv`, take the metadata from the calendar.
+   - If the name is only in `Report Dates.csv`, take the metadata from the calendar.
    - If it's in neither, don't upload it; list it on a "Not uploaded" tab.
 3. **Location comes from the structure row:** team, channel, Folder 1/3/4/5. Paths only from the user's structure file; never sub-folders a mapping file invents. Use the deepest existing folder, else the channel, else blank. **No folders are created.**
 4. **One report per structure row.** The same old report in several folders becomes several reports, each with the SAME frequency and due rule.
